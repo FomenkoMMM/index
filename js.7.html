@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Трикутники</title>
+</head>
+<body>
+  <input id="color" placeholder="Колір (red, #00ff00)" />
+  <input id="count" type="number" placeholder="Кількість" min="1" />
+  <button onclick="draw()">Малювати</button>
+  <canvas id="c" width="600" height="400" style="border:1px solid"></canvas>
+
+  <script>
+    function rand(w, h) {
+      return { x: Math.random() * w, y: Math.random() * h };
+    }
+
+    function draw() {
+      const ctx = c.getContext("2d");
+      const color = colorInput.value.trim();
+      const count = +countInput.value;
+      if (!color || count < 1) return alert("Введіть колір і кількість!");
+      ctx.clearRect(0, 0, c.width, c.height);
+
+      for (let i = 0; i < count; i++) {
+        const [a, b, cpt] = [rand(c.width, c.height), rand(c.width, c.height), rand(c.width, c.height)];
+        ctx.beginPath();
+        ctx.moveTo(a.x, a.y);
+        ctx.lineTo(b.x, b.y);
+        ctx.lineTo(cpt.x, cpt.y);
+        ctx.closePath();
+        ctx.fillStyle = color;
+        ctx.fill();
+        ctx.stroke();
+      }
+    }
+
+    const colorInput = document.getElementById("color");
+    const countInput = document.getElementById("count");
+    const c = document.getElementById("c");
+  </script>
+</body>
+</html>

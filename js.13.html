@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<h1>The Window Object</h1>
+<h2>The setInterval() Method</h2>
+
+<p id="demo"></p>
+
+<script>
+const element = document.getElementById("demo");
+let count = 0; 
+
+setInterval(function() {
+    element.innerHTML += "Hello "; 
+    count++;
+    if (count % 50 === 0) {
+        element.innerHTML += "<br>";
+    }
+}, 200);
+</script>
+
+</body>
+</html>

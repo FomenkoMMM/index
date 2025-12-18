@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анімація квадратів</title>
+</head>
+<body>
+    <canvas id="canvas" style="border: dashed lime 10px; border-radius: 20px;" width="630" height="630"></canvas>
+
+    <script>
+        let c = document.getElementById("canvas");
+        let cxt = c.getContext("2d");
+        let x = 15;
+        let currentAlpha = 0.01;
+        let ga = 0.005;
+        let i = 0;
+        let number = parseInt(prompt("Скільки хочеш квадратів?", "100"));
+
+        function drawSquareStep() {
+            if(i >= number) {
+                clearInterval(intervalId); // зупиняємо інтервал
+                return;
+            }
+
+            cxt.fillStyle = "#ff0000";
+            cxt.globalAlpha = currentAlpha;
+            cxt.fillRect(x, x, 100, 100);
+
+            cxt.lineWidth = 3;
+            cxt.strokeStyle = "brown";
+            cxt.strokeRect(x, x, 100, 100);
+
+            x += 5;
+            currentAlpha += ga;
+            i++;
+        }
+
+        let intervalId = setInterval(drawSquareStep, 100); // малюємо квадрат кожні 100 мс
+    </script>
+</body>
+</html>

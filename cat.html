@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Простий барашик — Canvas</title>
+  <style>
+    body { display:flex; align-items:center; justify-content:center; height:100vh; margin:0; background: #e8f5ff; }
+    canvas { box-shadow: 0 10px 30px rgba(0,0,0,0.15); border-radius:8px; }
+    .hint { position: absolute; top:10px; left:10px; font-family: Arial, Helvetica, sans-serif; color:#444 }
+  </style>
+</head>
+<body>
+  <div class="hint">Натисни на полотно, щоб намалювати ще один барашик!</div>
+  <canvas id="c" width="700" height="450"></canvas>
+
+  <script>
+    const canvas = document.getElementById('c');
+    const ctx = canvas.getContext('2d');
+
+    // Малює простого барашка у позиції (x,y) з масштабом s
+    function drawSheep(ctx, x, y, s = 1) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(s, s);
+
+      // Тіло — багато маленьких колечок (вовна)
+      for (let i = 0; i < 40; i++) {
+        const angle = (i / 40) * Math.PI * 2;
+        const rx = Math.cos(angle) * (40 + Math.random() * 8);
+        const ry = Math.sin(angle) * (25 + Math.random() * 6);
+        const r = 18 + Math.random() * 8;
+        ctx.beginPath();
+        ctx.fillStyle = '#ffffff';
+        ctx.strokeStyle = '#e6e6e6';
+        ctx.lineWidth = 1;
+        ctx.arc(rx, ry, r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      }
+
+      // Основа тіла (щоб форма була чистішою)
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 60, 42, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.strokeStyle = '#dcdcdc';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      // Голова
+      ctx.beginPath();
+      ctx.fillStyle = '#fde0c6';
+      ctx.strokeStyle = '#e4b98a';
+      ctx.lineWidth = 2;
+      ctx.arc(72, -6, 28, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Вуха (трикутники)
+      ctx.beginPath();
+      ctx.moveTo(92, -18);
+      ctx.lineTo(106, -30);
+      ctx.lineTo(88, -34);
+      ctx.closePath();
+      ctx.fillStyle = '#fde0c6';
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.moveTo(58, -18);
+      ctx.lineTo(46, -30);
+      ctx.lineTo(64, -34);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Очі
+      ctx.beginPath();
+      ctx.fillStyle = '#2b2b2b';
+      ctx.arc(64, -10, 4, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(79, -10, 4, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Бліки в очах
+      ctx.beginPath();
+      ctx.fillStyle = '#ffffff';
+      ctx.arc(62, -12, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(77, -12, 1.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Ніс/рило
+      ctx.beginPath();
+      ctx.fillStyle = '#f7caa3';
+      ctx.ellipse(72, 4, 10, 6, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = '#e4b98a';
+      ctx.stroke();
+
+      // Посмішка (дуга)
+      ctx.beginPath();
+      ctx.strokeStyle = '#b97b4a';
+      ctx.lineWidth = 2;
+      ctx.arc(72, 8, 6, 0.15 * Math.PI, 0.85 * Math.PI);
+      ctx.stroke();
+
+      // Ніжки (2 трикутника знизу слева и справа)
+      function drawLeg(xOff) {
+        ctx.beginPath();
+        ctx.fillStyle = '#7d5b46';
+        ctx.rect(xOff, 40, 8, 30);
+        ctx.fill();
+        ctx.strokeStyle = '#5a3f2e';
+        ctx.strokeRect(xOff, 40, 8, 30);
+      }
+      drawLeg(-28);
+      drawLeg(-8);
+      drawLeg(8);
+      drawLeg(28);
+
+      ctx.restore();
+    }
+
+    // Малюємо фон та один барашик у центрі
+    function drawScene() {
+      // фон
+      ctx.clearRect(0,0,canvas.width,canvas.height);
+      // небо
+      ctx.fillStyle = '#cfefff';
+      ctx.fillRect(0,0,canvas.width,canvas.height);
+      // трава
+      ctx.fillStyle = '#c4f0c2';
+      ctx.fillRect(0, canvas.height - 110, canvas.width, 110);
+
+      // декілька хмарок
+      function cloud(cx, cy, s) {
+        ctx.beginPath();
+        ctx.fillStyle = '#ffffff';
+        for (let i=0;i<6;i++) ctx.arc(cx + i*14*s - 35*s, cy + Math.sin(i)*5, 18*s, 0, Math.PI*2);
+        ctx.fill();
+      }
+      cloud(120, 60, 1.1);
+      cloud(320, 40, 0.8);
+      cloud(520, 80, 0.95);
+
+      // сам барашик
+      drawSheep(ctx, 320, 260, 1.2);
+    }
+
+    drawScene();
+
+    // При натисканні малюємо ще одного барашка в позиції кліку
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+      const scale = 0.6 + Math.random() * 0.9;
+      drawSheep(ctx, x, y, scale);
+    });
+  </script>
+</body>
+</html>

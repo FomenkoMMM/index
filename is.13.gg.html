@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Швидка нумерація чисел</title>
+    <style>
+        #numbers {
+            font-size: 36px;
+            color: purple; 
+            font-weight: bold;
+        }
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="numbers"></div>
+    <button onclick="stopNumbers()">Стоп</button>
+
+    <script>
+        const container = document.getElementById("numbers");
+        let num = 1;
+
+        let myInterval = setInterval(() => {
+            container.textContent += num + " ";
+            num++;
+        }, 100);
+
+        function stopNumbers() {
+            clearInterval(myInterval);
+        }
+    </script>
+</body>
+</html>

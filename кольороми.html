@@ -1,0 +1,63 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+      <canvas id="myCanvas" style="border: dashed 5px gold;"></canvas>
+    <style>
+        
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #btn {
+            font-size: 2rem;
+            padding: 20px 40px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(45deg, yellow, pink);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        #btn:hover {
+            transform: scale(1.1);
+        }
+        #colorName {
+            margin-bottom: 20px;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <h2 id="colorName"></h2>
+    <button id="btn">Змінити колір</button>
+
+    <script>
+        const colors = [
+            "red", "green", "blue", "yellow", "orange", 
+            "purple", "pink", "brown", "black", "white",
+            "gray", "cyan", "magenta", "lime", "teal", 
+            "navy", "olive", "maroon", "gold", "silver", 
+            "beige", "coral", "turquoise", "violet", "indigo"
+        ];
+
+        const colorName = document.getElementById("colorName");
+        const button = document.getElementById("btn");
+
+        function changeBackground() {
+            const randomIndex = Math.floor(Math.random() * colors.length);
+            const color = colors[randomIndex];
+            document.body.style.background = color;
+            colorName.textContent = color;
+        }
+
+        button.addEventListener("click", changeBackground);
+    </script>
+</body>
+</html>

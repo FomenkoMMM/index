@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Squares</title>
+</head>
+<body>
+<canvas id="myCanvas" style="border: dashed 5px gold;"></canvas>
+<script>
+let canvas = document.getElementById("myCanvas");
+let cxt = canvas.getContext("2d");
+canvas.width = 800;
+canvas.height = 800;
+
+const colors = [
+  "red", "blue", "green", "yellow", "orange", "purple", "pink",
+  "brown", "gray", "black", "white", "cyan", "magenta", "lime",
+  "teal", "indigo", "violet", "gold", "silver", "navy",
+];
+
+let number = parseInt(prompt("How many?", 10));
+let squares = [];
+
+// Створюємо квадрати з випадковими властивостями
+for(let i=0; i<number; i++){
+    let size = Math.floor(Math.random() * 90) + 10;
+    let x = Math.floor(Math.random() * (canvas.width - size));
+    let y = Math.floor(Math.random() * (canvas.height - size));
+    let strokeColor = colors[Math.floor(Math.random()*colors.length)];
+    let fillColor = colors[Math.floor(Math.random()*colors.length)];
+    squares.push({
+        x, y, size, strokeColor, fillColor, alpha: 0, fadeSpeed: Math.random()*0.02+0.01
+    });
+}
+
+
+function animate() {
+    cxt.clearRect(0,0,canvas.width,canvas.height);
+
+    for(let sq of squares){
+      
+        if(sq.alpha < 1) {
+            sq.alpha += sq.fadeSpeed;
+            if(sq.alpha > 1) sq.alpha = 1;
+        } else {
+          
+            if(Math.random() < 0.01) sq.strokeColor = colors[Math.floor(Math.random()*colors.length)];
+            if(Math.random() < 0.01) sq.fillColor = colors[Math.floor(Math.random()*colors.length)];
+        }
+
+        cxt.globalAlpha = sq.alpha;
+        cxt.strokeStyle = sq.strokeColor;
+        cxt.fillStyle = sq.fillColor;
+        cxt.lineWidth = 6;
+        cxt.strokeRect(sq.x, sq.y, sq.size, sq.size);
+        cxt.fillRect(sq.x, sq.y, sq.size, sq.size);
+    }
+
+    cxt.globalAlpha = 1; 
+    requestAnimationFrame(animate);
+}
+
+animate();
+</script>
+</body>
+</html>

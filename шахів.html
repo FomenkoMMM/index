@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chessboard Canvas</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="chessboard" width="400" height="400"></canvas>
+
+    <script>
+        const canvas = document.getElementById('chessboard');
+        const ctx = canvas.getContext('2d');
+
+        const size = 8;               
+        const square = canvas.width / size;
+
+        for (let row = 0; row < size; row++) {
+            for (let col = 0; col < size; col++) {
+                if ((row + col) % 2 === 0) {
+                    ctx.fillStyle = '#ffffff';
+                } else {
+                    ctx.fillStyle = '#000000'; 
+                }
+                ctx.fillRect(col * square, row * square, square, square);
+            }
+        }
+    </script>
+</body>
+</html>

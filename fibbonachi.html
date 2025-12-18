@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title></title>
+	<style type="text/css">
+		#canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #fcfcfc;
+}
+
+	</style>
+</head>
+<body>
+<canvas id="canvas">
+	
+</canvas>
+<script type="text/javascript">
+	/*const canvas = document.getElementById("canvas");
+	const ctx = canvas.getContext('2d');
+	canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+let size=10;
+let positionX = 100;
+function animate() {
+	ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+	size += 0.01;
+	positionX += 0.1;
+  ctx.beginPath();
+	ctx.arc(positionX, 100, size, 0, Math.PI * 2);
+	ctx.closePath();
+	ctx.stroke();
+  window.requestAnimationFrame(animate);
+}
+let count = 0;
+let scale = 10;
+function draw() {
+	let angle = 2*count;
+  let radius = scale * Math.sqrt(count);
+  let positionX = radius * Math.sin(angle)+canvas.width / 2;
+  let positionY = radius * Math.cos(angle)+canvas.height / 2;
+	
+  
+  ctx.beginPath();
+  ctx.arc(positionX, positionY, 20, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.stroke();
+  count++;
+}
+
+function animate() {
+  draw();
+  if (count > 1000) return;
+  window.requestAnimationFrame(animate);
+}
+
+animate();*/
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+//ctx.globalCompositeOperation = "destination-over";
+
+let count = 0;
+let scale = 10;
+    
+function draw() {
+  let angle = count * 1.5;
+  let radius = scale * Math.sqrt(count);
+  let positionX = radius * Math.sin(angle) + canvas.width / 2;
+  let positionY = radius * Math.cos(angle) + canvas.height / 2;
+const letters = '0123456789ABCDEF';
+  let color = '#';
+  for (let i = 0; i < 6; i++) {
+    color += letters[Math.floor(Math.random() * 16)];
+  }
+  let colorBorder = '#';
+  for (let i = 0; i < 6; i++) {
+    colorBorder += letters[Math.floor(Math.random() * 16)];
+  }
+  ctx.fillStyle = color;
+  ctx.strokeStyle = colorBorder;
+  ctx.beginPath();
+  ctx.arc(positionX, positionY, 20, 0, Math.PI * 2);
+  ctx.closePath();
+  ctx.fill();
+  ctx.stroke();
+
+  count++;
+}
+
+function animate() {
+  draw();
+  if (count > 1000) return;
+  window.requestAnimationFrame(animate);
+}
+
+animate();
+
+
+</script>
+</body>
+</html>

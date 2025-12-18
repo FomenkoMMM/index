@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+<style>
+    body{
+        background-color: azure;
+        font-size:50px;
+    }
+    p{
+        background-color: blueviolet;
+        color: #000;
+        font-size:50px;
+        text-align:center;
+    }
+  </style>
+</head>
+<body>
+  <p>Emoji</p>
+   <script>
+let number=128053;
+        let result=''
+        for(i=0;i<10;i++){
+            result=`&#${number+i};${result}`
+        document.writeln(`${result}<br>`)
+    }
+   </script>
+</body>
+</html>

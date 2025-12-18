@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <canvas id="myCanvas" width="500" height="200"></canvas>
+<script>
+            let canvas = document.getElementById("myCanvas"), 
+                cxt = canvas.getContext("2d");
+            cxt.strokeStyle = "blue";
+            cxt.setLineDash([20,3]);
+            cxt.strokeRect(40, 40, 100, 100);
+            cxt.strokeStyle = "red";
+            cxt.setLineDash([5,7,10]);
+            cxt.strokeRect(180, 40, 100, 100);
+            cxt.strokeStyle = "green";
+            cxt.setLineDash([3,3]);
+            cxt.strokeRect(320, 40, 100, 100);
+        </script>
+
+</body>
+</html>
